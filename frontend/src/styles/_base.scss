@@ -1,0 +1,128 @@
+@use 'tokens' as t;
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--pl-bg);
+  color: var(--pl-text);
+  font-family: t.$font-sans;
+  font-size: t.$fs-base;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--pl-text);
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--pl-primary-text);
+}
+
+::selection {
+  background: var(--pl-primary-soft);
+}
+
+// Every interactive element gets a pointer cursor.
+a[href],
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+[role='option'],
+[role='menuitem'],
+[role='tab'],
+summary,
+label[for],
+select,
+input[type='checkbox'],
+input[type='radio'],
+input[type='color'],
+input[type='file'] {
+  cursor: pointer;
+}
+button:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  @include t.focus-ring;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Scrollbars
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pl-border-strong) transparent;
+}
+
+// Chrome autofill: keep theme colours instead of the yellow/blue default.
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--pl-text);
+  caret-color: var(--pl-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--pl-surface) inset;
+  box-shadow: 0 0 0 1000px var(--pl-surface) inset;
+  transition: background-color 9999s ease-out 0s;
+  font-family: t.$font-sans;
+}
+
+.visually-hidden-focusable:focus {
+  position: fixed !important;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 8px 12px;
+  background: var(--pl-surface);
+  border-radius: t.$radius;
+  box-shadow: var(--pl-shadow-lg);
+}
+
+.text-muted {
+  color: var(--pl-text-muted) !important;
+}
+.text-faint {
+  color: var(--pl-text-faint) !important;
+}
+.fs-xs {
+  font-size: t.$fs-xs !important;
+}
+.fs-sm {
+  font-size: t.$fs-sm !important;
+}
+.fw-medium {
+  font-weight: 550 !important;
+}
+.min-w-0 {
+  min-width: 0;
+}
+.truncate {
+  @include t.truncate;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

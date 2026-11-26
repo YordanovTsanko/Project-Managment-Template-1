@@ -1,0 +1,17 @@
+@use 'bootstrap';
+@use 'theme';
+@use 'base';
+@use 'layout';
+@use 'components';
+
+// Sonner toast theming
+[data-sonner-toaster] {
+  --normal-bg: var(--pl-surface) !important;
+  --normal-border: var(--pl-border) !important;
+  --normal-text: var(--pl-text) !important;
+  font-family: inherit !important;
+}
+[data-sonner-toast] {
+  border-radius: 10px !important;
+  box-shadow: var(--pl-shadow-lg) !important;
+}

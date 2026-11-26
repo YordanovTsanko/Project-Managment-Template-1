@@ -1,0 +1,46 @@
+// Bootstrap 5.3 — customised and imported partially (only what the app uses).
+@use 'sass:math';
+@use 'tokens' as t;
+
+$primary: t.$brand;
+$secondary: #64748b;
+$success: #16a34a;
+$info: #0ea5e9;
+$warning: #f59e0b;
+$danger: #e5484d;
+$font-family-sans-serif: t.$font-sans;
+$font-family-monospace: t.$font-mono;
+$font-size-base: t.$fs-base;
+$line-height-base: 1.5;
+$headings-font-weight: 650;
+$border-radius: t.$radius;
+$border-radius-sm: t.$radius-sm;
+$border-radius-lg: t.$radius-lg;
+$enable-shadows: false;
+$enable-negative-margins: true;
+$enable-dark-mode: true;
+$color-mode-type: data;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$grid-gutter-width: 1.25rem;
+$input-btn-focus-width: 0;
+$input-btn-focus-box-shadow: none;
+$min-contrast-ratio: 3;
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/tables';
+@import 'bootstrap/scss/forms';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/progress';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';
