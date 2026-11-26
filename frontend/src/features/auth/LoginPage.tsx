@@ -11,9 +11,9 @@ import { AuthLayout } from './AuthLayout';
 import { loginSchema, type LoginValues } from './schemas';
 
 const DEMO = [
-  { label: 'Admin', email: 'admin@planora.dev' },
-  { label: 'Project Manager', email: 'pm@planora.dev' },
-  { label: 'Member', email: 'member@planora.dev' },
+  { label: 'Admin', email: 'admin@projecttemplate.dev' },
+  { label: 'Project Manager', email: 'pm@projecttemplate.dev' },
+  { label: 'Member', email: 'member@projecttemplate.dev' },
 ];
 
 export default function LoginPage() {
@@ -48,7 +48,7 @@ export default function LoginPage() {
       subtitle="Sign in to continue to your workspace."
       footer={
         <>
-          New to Planora? <Link to={registerHref}>Create an account</Link>
+          New to ProjectTemplate? <Link to={registerHref}>Create an account</Link>
         </>
       }
     >

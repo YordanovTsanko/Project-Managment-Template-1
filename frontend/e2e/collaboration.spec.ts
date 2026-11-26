@@ -25,8 +25,8 @@ async function newSession(browser: Browser, email: string) {
 }
 
 test.beforeAll(async ({ browser }) => {
-  pm = await newSession(browser, 'pm@planora.dev');
-  member = await newSession(browser, 'member@planora.dev');
+  pm = await newSession(browser, 'pm@projecttemplate.dev');
+  member = await newSession(browser, 'member@projecttemplate.dev');
 });
 test.afterAll(async () => {
   await pm?.context().close();
@@ -66,14 +66,14 @@ test('PM invites a member who accepts the invitation', async () => {
   await pm.getByRole('link', { name: 'Team' }).click();
   await pm.getByTestId('invite-button').click();
   const dialog = pm.getByRole('dialog', { name: 'Invite to workspace' });
-  await dialog.getByLabel('Email address').fill('member@planora.dev');
+  await dialog.getByLabel('Email address').fill('member@projecttemplate.dev');
   await dialog.getByRole('button', { name: 'Send invitation' }).click();
   // SMTP is not configured: the UI must say so instead of pretending the email went out.
   await expect(dialog.getByTestId('invite-result')).toContainText('no email was sent');
   const link = await dialog.getByTestId('invite-link').inputValue();
   expect(link).toMatch(/\/invite\/[A-Za-z0-9_-]{40,}$/);
   await dialog.getByRole('button', { name: 'Done' }).click();
-  await expect(pm.getByTestId('pending-invitations')).toContainText('member@planora.dev');
+  await expect(pm.getByTestId('pending-invitations')).toContainText('member@projecttemplate.dev');
 
   // The member also got a live in-app notification about the invitation.
   await expect(member.locator('[data-sonner-toast]').filter({ hasText: `You were invited to ${WS}` })).toBeVisible();

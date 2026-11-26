@@ -1,6 +1,6 @@
-# Planora — Project Management SaaS
+# ProjectTemplate — Project Management SaaS
 
-Planora is a full-stack project management platform in the spirit of Linear and Asana. Teams organise work into **workspaces → projects → tasks**, plan it on a **drag-and-drop Kanban board**, a **list** or a **calendar**, and collaborate in **real time** with comments, activity logs and notifications.
+ProjectTemplate is a full-stack project management platform in the spirit of Linear and Asana. Teams organise work into **workspaces → projects → tasks**, plan it on a **drag-and-drop Kanban board**, a **list** or a **calendar**, and collaborate in **real time** with comments, activity logs and notifications.
 
 It is built as two independent applications — a **React + TypeScript** frontend and an **Express + MongoDB** API — with authentication, role-based permissions and tenant isolation enforced on the server.
 
@@ -16,7 +16,7 @@ It is built as two independent applications — a **React + TypeScript** fronten
 | **Dark theme** | **Projects** |
 | ![Dark board](docs/screenshots/board-dark.png) | ![Projects](docs/screenshots/projects.png) |
 
-More in [`docs/screenshots/`](docs/screenshots) (login, dark dashboard, mobile). To refresh them, run the app with the seed data, sign in as `pm@planora.dev` and replace the PNG files with your own captures.
+More in [`docs/screenshots/`](docs/screenshots) (login, dark dashboard, mobile). To refresh them, run the app with the seed data, sign in as `pm@projecttemplate.dev` and replace the PNG files with your own captures.
 
 ---
 
@@ -56,7 +56,7 @@ More in [`docs/screenshots/`](docs/screenshots) (login, dark dashboard, mobile).
 ## Project structure
 
 ```
-planora/
+projecttemplate/
 ├── README.md · .gitignore · .env.example · .nvmrc
 ├── backend/
 │   ├── src/
@@ -108,11 +108,11 @@ mongod --dbpath ./data --replSet rs0 --bind_ip 127.0.0.1
 mongosh --eval "rs.initiate({_id:'rs0',members:[{_id:0,host:'127.0.0.1:27017'}]})"
 
 # C) Docker:
-docker run -d --name planora-mongo -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
-docker exec planora-mongo mongosh --eval "rs.initiate({_id:'rs0',members:[{_id:0,host:'127.0.0.1:27017'}]})"
+docker run -d --name projecttemplate-mongo -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
+docker exec projecttemplate-mongo mongosh --eval "rs.initiate({_id:'rs0',members:[{_id:0,host:'127.0.0.1:27017'}]})"
 ```
 
-Use `MONGODB_URI=mongodb://127.0.0.1:27017/planora?replicaSet=rs0` for B and C (or `?directConnection=true`).
+Use `MONGODB_URI=mongodb://127.0.0.1:27017/projecttemplate?replicaSet=rs0` for B and C (or `?directConnection=true`).
 
 ---
 
@@ -159,12 +159,12 @@ All seeded accounts use the password **`Password123!`**
 
 | Role | Email | Notes |
 | --- | --- | --- |
-| Admin | `admin@planora.dev` | Admin console; owner of *Platform Ops* |
-| Project Manager | `pm@planora.dev` | Owner of *Acme Product* and *Northwind Studio* |
-| Member | `member@planora.dev` | Member in Acme Product and Northwind Studio |
-| Member | `sofia@planora.dev` | **Manager** (workspace role) in Acme Product |
-| Member | `liam@planora.dev` | Member in Acme; manager in Platform Ops |
-| Member | `emma@planora.dev` | Member in Acme Product and Northwind Studio |
+| Admin | `admin@projecttemplate.dev` | Admin console; owner of *Platform Ops* |
+| Project Manager | `pm@projecttemplate.dev` | Owner of *Acme Product* and *Northwind Studio* |
+| Member | `member@projecttemplate.dev` | Member in Acme Product and Northwind Studio |
+| Member | `sofia@projecttemplate.dev` | **Manager** (workspace role) in Acme Product |
+| Member | `liam@projecttemplate.dev` | Member in Acme; manager in Platform Ops |
+| Member | `emma@projecttemplate.dev` | Member in Acme Product and Northwind Studio |
 
 The seed also creates 7 projects (one archived), 38 tasks with realistic dates/labels, comments, activity history, notifications and a pending invitation.
 
@@ -179,7 +179,7 @@ The seed also creates 7 projects (one archived), 38 tasks with realistic dates/l
 | `NODE_ENV` | | `development` | `development`, `test` or `production` |
 | `PORT` | | `4000` | API port |
 | `CLIENT_URL` | | `http://localhost:5173` | Allowed frontend origin(s), comma-separated. The first is used in invitation links. |
-| `MONGODB_URI` | ✔ | `mongodb://127.0.0.1:27017/planora` | MongoDB connection string |
+| `MONGODB_URI` | ✔ | `mongodb://127.0.0.1:27017/projecttemplate` | MongoDB connection string |
 | `JWT_ACCESS_SECRET` | ✔ | — | ≥ 32 chars. Signs 15-minute access tokens |
 | `JWT_REFRESH_SECRET` | ✔ | — | ≥ 32 chars, different from the access secret |
 | `JWT_ACCESS_EXPIRES_IN` | | `15m` | Access-token lifetime |
@@ -189,7 +189,7 @@ The seed also creates 7 projects (one archived), 38 tasks with realistic dates/l
 | `TRUST_PROXY` | | `0` | Number of proxies in front of the API (set `1` on Render/Railway/Fly) |
 | `RATE_LIMIT_WINDOW_MS` / `RATE_LIMIT_MAX` / `AUTH_RATE_LIMIT_MAX` | | `900000` / `1000` / `30` | Global and credential-endpoint rate limits |
 | `INVITATION_EXPIRES_DAYS` | | `7` | Invitation lifetime |
-| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` / `CLOUDINARY_FOLDER` | | — / — / — / `planora` | File storage (see below) |
+| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` / `CLOUDINARY_FOLDER` | | — / — / — / `projecttemplate` | File storage (see below) |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | | — | Invitation emails (see below) |
 | `DEADLINE_CHECK_INTERVAL_MS` | | `3600000` | How often to look for tasks due within 24 h (`0` disables) |
 | `LOG_LEVEL` | | `info` | Pino log level |
@@ -198,7 +198,7 @@ The seed also creates 7 projects (one archived), 38 tasks with realistic dates/l
 
 | Variable | Description |
 | --- | --- |
-| `VITE_API_URL` | Base URL of the deployed API for production builds (e.g. `https://planora-api.onrender.com`). Leave empty in development. |
+| `VITE_API_URL` | Base URL of the deployed API for production builds (e.g. `https://projecttemplate-api.onrender.com`). Leave empty in development. |
 | `VITE_DEV_API_PROXY` | Where the dev server proxies `/api` and `/socket.io` (default `http://localhost:4000`). |
 
 Only `VITE_*` variables reach the browser — no secrets live in the frontend.

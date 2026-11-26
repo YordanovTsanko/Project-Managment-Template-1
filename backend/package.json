@@ -1,7 +1,7 @@
 {
-  "name": "planora-backend",
+  "name": "projecttemplate-backend",
   "version": "1.0.0",
-  "description": "Planora project management API (Express, MongoDB, Socket.IO)",
+  "description": "ProjectTemplate project management API (Express, MongoDB, Socket.IO)",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.build.json",

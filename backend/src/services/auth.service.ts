@@ -28,7 +28,7 @@ export async function register(input: { name: string; email: string; password: s
 }
 
 // A real hash used to equalise timing when the email does not exist.
-const DUMMY_HASH = bcrypt.hashSync('planora-timing-equaliser', env.BCRYPT_ROUNDS);
+const DUMMY_HASH = bcrypt.hashSync('projecttemplate-timing-equaliser', env.BCRYPT_ROUNDS);
 
 export async function login(input: { email: string; password: string }) {
   const user = await User.findOne({ email: input.email }).select('+passwordHash +tokenVersion');

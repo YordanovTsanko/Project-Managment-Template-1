@@ -32,9 +32,9 @@ export async function sendInvitationEmail(input: {
     await transporter.sendMail({
       from: env.SMTP_FROM,
       to: input.to,
-      subject: `${input.inviterName} invited you to ${input.workspaceName} on Planora`,
-      text: `${input.inviterName} invited you to join the "${input.workspaceName}" workspace on Planora.\n\nAccept the invitation: ${input.link}\n\nThis link expires on ${input.expiresAt.toUTCString()}.`,
-      html: `<p><strong>${escapeHtml(input.inviterName)}</strong> invited you to join the <strong>${escapeHtml(input.workspaceName)}</strong> workspace on Planora.</p><p><a href="${input.link}">Accept the invitation</a></p><p style="color:#666">This link expires on ${input.expiresAt.toUTCString()}.</p>`,
+      subject: `${input.inviterName} invited you to ${input.workspaceName} on ProjectTemplate`,
+      text: `${input.inviterName} invited you to join the "${input.workspaceName}" workspace on ProjectTemplate.\n\nAccept the invitation: ${input.link}\n\nThis link expires on ${input.expiresAt.toUTCString()}.`,
+      html: `<p><strong>${escapeHtml(input.inviterName)}</strong> invited you to join the <strong>${escapeHtml(input.workspaceName)}</strong> workspace on ProjectTemplate.</p><p><a href="${input.link}">Accept the invitation</a></p><p style="color:#666">This link expires on ${input.expiresAt.toUTCString()}.</p>`,
     });
     return { delivered: true };
   } catch (err) {

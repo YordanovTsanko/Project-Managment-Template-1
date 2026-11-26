@@ -14,7 +14,7 @@ interface RefreshPayload {
   typ: 'refresh';
 }
 
-const ISSUER = 'planora-api';
+const ISSUER = 'projecttemplate-api';
 
 export function signAccessToken(userId: string, tokenVersion: number): string {
   return jwt.sign({ sub: userId, tv: tokenVersion, typ: 'access' } satisfies AccessPayload, env.JWT_ACCESS_SECRET, {

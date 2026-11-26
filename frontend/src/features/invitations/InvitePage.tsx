@@ -41,7 +41,7 @@ export default function InvitePage() {
             <span className="brand__mark">
               <FolderKanban size={16} />
             </span>
-            Planora
+            ProjectTemplate
           </span>
           {preview.isLoading || status === 'loading' ? (
             <Spinner label="Loading invitation" />
@@ -55,7 +55,7 @@ export default function InvitePage() {
                   : errorMessage(preview.error)}
               </p>
               <Link to="/" className="btn-pl btn-pl--secondary">
-                Go to Planora
+                Go to ProjectTemplate
               </Link>
             </>
           ) : inv ? (

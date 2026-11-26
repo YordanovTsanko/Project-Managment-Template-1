@@ -1,4 +1,4 @@
-# Planora — Final Audit Report
+# ProjectTemplate — Final Audit Report
 
 Audit date: 2026-11-27 · Environment: Linux, **Node.js 26.8.2**, **npm 12.2.3**, **MongoDB 8.0.23** (single-node replica set, transactions enabled), Google Chrome 153 for browser tests.
 

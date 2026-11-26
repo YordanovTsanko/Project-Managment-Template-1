@@ -18,7 +18,7 @@ async function main() {
   if (!env.smtpEnabled)
     logger.warn('SMTP is not configured — invitation emails are NOT sent; links are logged and shown to managers in development.');
 
-  httpServer.listen(env.PORT, () => logger.info(`Planora API listening on http://localhost:${env.PORT}`));
+  httpServer.listen(env.PORT, () => logger.info(`ProjectTemplate API listening on http://localhost:${env.PORT}`));
 
   const shutdown = async (signal: string) => {
     logger.info({ signal }, 'Shutting down');

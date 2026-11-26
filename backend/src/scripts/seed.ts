@@ -20,12 +20,12 @@ import type { ActivityType, PlatformRole, TaskPriority, TaskStatus } from '../ty
 export const SEED_PASSWORD = 'Password123!';
 
 export const SEED_USERS = [
-  { key: 'admin', name: 'Alex Morgan', email: 'admin@planora.dev', role: 'admin', jobTitle: 'Platform Administrator' },
-  { key: 'pm', name: 'Priya Sharma', email: 'pm@planora.dev', role: 'project_manager', jobTitle: 'Senior Project Manager' },
-  { key: 'member', name: 'Daniel Kim', email: 'member@planora.dev', role: 'member', jobTitle: 'Frontend Engineer' },
-  { key: 'sofia', name: 'Sofia Rossi', email: 'sofia@planora.dev', role: 'member', jobTitle: 'Product Designer' },
-  { key: 'liam', name: 'Liam Carter', email: 'liam@planora.dev', role: 'member', jobTitle: 'Backend Engineer' },
-  { key: 'emma', name: 'Emma Wilson', email: 'emma@planora.dev', role: 'member', jobTitle: 'QA Engineer' },
+  { key: 'admin', name: 'Alex Morgan', email: 'admin@projecttemplate.dev', role: 'admin', jobTitle: 'Platform Administrator' },
+  { key: 'pm', name: 'Priya Sharma', email: 'pm@projecttemplate.dev', role: 'project_manager', jobTitle: 'Senior Project Manager' },
+  { key: 'member', name: 'Daniel Kim', email: 'member@projecttemplate.dev', role: 'member', jobTitle: 'Frontend Engineer' },
+  { key: 'sofia', name: 'Sofia Rossi', email: 'sofia@projecttemplate.dev', role: 'member', jobTitle: 'Product Designer' },
+  { key: 'liam', name: 'Liam Carter', email: 'liam@projecttemplate.dev', role: 'member', jobTitle: 'Backend Engineer' },
+  { key: 'emma', name: 'Emma Wilson', email: 'emma@projecttemplate.dev', role: 'member', jobTitle: 'QA Engineer' },
 ] as const satisfies ReadonlyArray<{ key: string; name: string; email: string; role: PlatformRole; jobTitle: string }>;
 
 type UserKey = (typeof SEED_USERS)[number]['key'];
@@ -76,7 +76,7 @@ const WORKSPACES: WorkspaceSeed[] = [
       ['liam', 'member'],
       ['emma', 'member'],
     ],
-    pendingInvites: [['newhire@planora.dev', 'member']],
+    pendingInvites: [['newhire@projecttemplate.dev', 'member']],
     projects: [
       {
         name: 'Website Redesign',

@@ -40,7 +40,7 @@ import { WorkspaceFormModal } from '@/features/workspaces/WorkspaceFormModal';
 import { BreadcrumbProvider, Breadcrumbs } from './Breadcrumbs';
 import { NotificationsMenu } from './NotificationsMenu';
 
-const COLLAPSE_KEY = 'planora.sidebar.collapsed';
+const COLLAPSE_KEY = 'projecttemplate.sidebar.collapsed';
 
 function WorkspaceSwitcher({ onCreate }: { onCreate: () => void }) {
   const { workspaces, current, setCurrentId, canCreateWorkspace } = useWorkspace();
@@ -206,7 +206,7 @@ export function AppLayout() {
                 <span className="brand__mark">
                   <FolderKanban size={16} />
                 </span>
-                Planora
+                ProjectTemplate
               </NavLink>
             )}
             {isDesktop ? (

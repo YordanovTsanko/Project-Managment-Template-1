@@ -58,18 +58,18 @@ describe('LoginPage', () => {
       path: '/login',
       extraRoutes: [{ path: '/projects/:id', element: <div>Project page</div> }],
     });
-    await user.type(screen.getByLabelText('Email'), 'pm@planora.dev');
+    await user.type(screen.getByLabelText('Email'), 'pm@projecttemplate.dev');
     await user.type(screen.getByLabelText('Password'), 'Password123!');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/projects/abc'));
-    expect(auth.login).toHaveBeenCalledWith('pm@planora.dev', 'Password123!');
+    expect(auth.login).toHaveBeenCalledWith('pm@projecttemplate.dev', 'Password123!');
   });
 
   it('shows server errors in the summary', async () => {
     const user = userEvent.setup();
     auth.login.mockRejectedValue(apiError(401, 'INVALID_CREDENTIALS', 'Invalid email or password'));
     renderWithProviders(<LoginPage />, { route: '/login', path: '/login' });
-    await user.type(screen.getByLabelText('Email'), 'pm@planora.dev');
+    await user.type(screen.getByLabelText('Email'), 'pm@projecttemplate.dev');
     await user.type(screen.getByLabelText('Password'), 'wrong');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid email or password');
@@ -83,7 +83,7 @@ describe('LoginPage', () => {
       path: '/login',
       extraRoutes: [{ path: '/', element: <div>Home</div> }],
     });
-    await user.type(screen.getByLabelText('Email'), 'pm@planora.dev');
+    await user.type(screen.getByLabelText('Email'), 'pm@projecttemplate.dev');
     await user.type(screen.getByLabelText('Password'), 'x');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/'));

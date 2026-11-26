@@ -6,7 +6,7 @@ import type { Workspace } from '@/types';
 import { isManager } from '@/utils/constants';
 import { useAuth } from './AuthContext';
 
-const KEY = 'planora.workspace';
+const KEY = 'projecttemplate.workspace';
 
 interface WorkspaceValue {
   workspaces: Workspace[];

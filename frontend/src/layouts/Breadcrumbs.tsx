@@ -21,7 +21,7 @@ export function useBreadcrumbs(crumbs: Crumb[]) {
   useEffect(() => {
     setCrumbs(crumbs);
     const last = crumbs[crumbs.length - 1]?.label;
-    document.title = last ? `${last} · Planora` : 'Planora';
+    document.title = last ? `${last} · ProjectTemplate` : 'ProjectTemplate';
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, setCrumbs]);
 }

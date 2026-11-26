@@ -3,7 +3,7 @@ import { login } from './helpers';
 
 test.describe('roles', () => {
   test('member: no management controls, admin console is off-limits', async ({ page }) => {
-    await login(page, 'emma@planora.dev'); // plain member in every seeded workspace
+    await login(page, 'emma@projecttemplate.dev'); // plain member in every seeded workspace
     await expect(page.getByRole('button', { name: 'New project' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Admin console' })).toHaveCount(0);
     await page.goto('/admin');
@@ -14,11 +14,11 @@ test.describe('roles', () => {
   });
 
   test('admin: console with real statistics; can disable and re-activate a user', async ({ page }) => {
-    await login(page, 'admin@planora.dev');
+    await login(page, 'admin@projecttemplate.dev');
     await page.getByRole('link', { name: 'Admin console' }).click();
     await expect(page.getByRole('heading', { name: 'Admin console' })).toBeVisible();
     await page.getByRole('tab', { name: 'Users' }).click();
-    const row = page.getByTestId('admin-users').locator('tr', { hasText: 'emma@planora.dev' });
+    const row = page.getByTestId('admin-users').locator('tr', { hasText: 'emma@projecttemplate.dev' });
     await row.getByRole('button', { name: 'Manage Emma Wilson' }).click();
     await page.getByRole('menuitem', { name: 'Disable account' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Disable' }).click();
@@ -34,8 +34,8 @@ test.describe('responsive layout', () => {
   for (const width of [375, 390, 768, 1366, 1920]) {
     test(`no horizontal overflow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: width < 800 ? 812 : 900 });
-      await login(page, 'pm@planora.dev');
-      const ws = await page.evaluate(() => localStorage.getItem('planora.workspace'));
+      await login(page, 'pm@projecttemplate.dev');
+      const ws = await page.evaluate(() => localStorage.getItem('projecttemplate.workspace'));
       const check = async (label: string) => {
         await page.waitForLoadState('networkidle');
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -70,7 +70,7 @@ test('backend wake-up loader: shown while /api/health fails, hidden once it resp
   await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('heading', { name: 'Waking up the server…' })).toHaveCount(0);
   // Normal API requests work afterwards.
-  await page.getByLabel('Email').fill('pm@planora.dev');
+  await page.getByLabel('Email').fill('pm@projecttemplate.dev');
   await page.getByLabel('Password', { exact: true }).fill('Password123!');
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('heading', { name: /Good/ })).toBeVisible();

@@ -26,7 +26,7 @@ export function AuthLayout({
               <span className="brand__mark">
                 <FolderKanban size={16} />
               </span>
-              Planora
+              ProjectTemplate
             </span>
             <Button
               variant="ghost"
@@ -47,7 +47,7 @@ export function AuthLayout({
           <span className="brand__mark">
             <FolderKanban size={16} />
           </span>
-          Planora
+          ProjectTemplate
         </div>
         <div>
           <h2 className="display-6 fw-semibold mb-3" style={{ color: '#fff', letterSpacing: '-0.03em', maxWidth: 520 }}>
@@ -65,7 +65,7 @@ export function AuthLayout({
           </ul>
         </div>
         <p className="fs-xs mb-0" style={{ color: '#7d7d9c' }}>
-          © {new Date().getFullYear()} Planora
+          © {new Date().getFullYear()} ProjectTemplate
         </p>
       </aside>
     </div>
